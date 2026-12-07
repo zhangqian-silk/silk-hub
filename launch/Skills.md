@@ -14,16 +14,17 @@
 
 ---
 
-## 2. 当前维护的 4 个精选 Skill
+## 2. 当前维护的 5 个精选 Skill
 
 全部位于 `launch/skills/`，由仓库单测 `scripts/test-envctl.py` 强门禁校验（frontmatter、120 行预算、64KB 体积上限与引用脚本完整性）：
 
 |Skill|目录|核心定位与价值|
 |:---|:---|:---|
+|**`diagram-design`**|`launch/skills/diagram-design/`|出版级技术与机制图示设计：ByteByteGo 清晰流向 × 3Blue1Brown 具象机制可视化、减法与 ≤9 节点硬预算、90/10 单强调色与连接线几何纪律、10 种高频图型按需参考（`references/common-patterns.md`）及双主题浏览器实拍验收|
 |**`engineering-quality`**|`launch/skills/engineering-quality/`|方案设计、根治修复、反过度防御、ROI 分层兜底（主路径稳 / 低频 Fail-closed / 极端留可诊断现场）、风险分级验证、clean-base 归因与证据型代码审查|
 |**`frontend-design`**|`launch/skills/frontend-design/`|反 AI Slop 硬性负面清单、文档/图示 90/10 单强调色极简排版纪律、Design Token 与语义化无障碍，以及强制性的真实浏览器多视口 + 明暗主题视觉自审闭环（Finish Gate）|
-|**`writing`**|`launch/skills/writing/`|通用深度写作与文档打磨：独立成篇结构、反 AI 套话与机械过渡、分段呼吸与分级强调、只引一手权威来源的引用纪律，以及纯 Markdown 极简排版与 90/10 单强调色图示验收|
 |**`web-verification`**|`launch/skills/web-verification/`|工具无关的真实浏览器验证（原生浏览器/MCP → Playwright → `browser-use`）、跨平台 `scripts/with_server.py` 起服脚本、console/network 断言与仓库外截图取证|
+|**`writing`**|`launch/skills/writing/`|通用深度写作与文档打磨：独立成篇结构、反 AI 套话与机械过渡、分段呼吸与分级强调、只引一手权威来源的引用纪律，以及纯 Markdown 极简排版|
 
 ---
 
