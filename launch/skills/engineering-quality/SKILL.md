@@ -1,39 +1,39 @@
 ---
 name: engineering-quality
-description: Evaluate architecture tradeoffs, implement root-cause fixes without over-defense, run risk-proportionate verification, or conduct evidence-backed code and design reviews.
+description: 评估架构权衡、开展系统性根治修复（避免过度防御）、按风险分级验证，以及执行基于实证的代码与方案评审。
 ---
 
-# Engineering Quality
+# 工程质量与评审
 
-Optimize for the lowest total lifecycle complexity that satisfies the user's goal and current commitments. Prefer systemic root-cause improvements over local patches unless an urgent production incident requires immediate containment.
+追求满足目标与承诺前提下的最低全生命周期复杂度。除非面对需要立即止损的严重线上故障，否则优先从系统整体演进与根治问题，而不是局部打补丁。
 
-## Modes & Authorization
+## 工作模式与边界
 
-- **Design:** define scope, boundaries, tradeoffs, and one recommended approach; do not edit code unless implementation is also requested.
-- **Implement / Fix:** execute authorized changes through verification without asking for extra confirmation unless a material product decision or new authority is needed.
-- **Review / Re-review:** stay strictly read-only unless fixes are requested. Distinguish **diff review** (problems introduced relative to base) from **existing-artifact audit**.
-- **Simplify:** reduce duplication, coupling, and conceptual overhead while preserving public contracts, error semantics, and verification guarantees.
+- **方案设计**：明确范围、边界、权衡取舍与唯一推荐方案；未经要求不直接改代码。
+- **实现 / 修复**：在已授权范围内把改动推进到验证完成，除非涉及重要产品决策或超出授权，不反复打断确认。
+- **评审 / 复审**：未要求修复时保持严格只读；明确区分**本次改动引入的问题（diff review）**与**历史存量问题**。
+- **简化重构**：在保持对外契约、错误语义与验证保证的前提下，消减重复逻辑、耦合与心智负担。
 
-## Anti-Over-Defense & Tiered Fallback
+## 反过度防御与分层兜底
 
-- **Keep the primary path clean.** Rely on guarantees already enforced by types, schemas, ownership, or upstream contracts; validate only real external boundaries and explicit invariants.
-- **Reject speculative complexity.** Do not add ungrounded fallbacks, layered defensive branches, duplicate state machines, or dual-track compatibility unless current consumers, persisted state, or an explicit commitment requires it. When compatibility is transitional, record its removal condition.
-- **Apply ROI-based fallback tiers.** Harden the main path; make low-frequency boundaries fail-closed with clean rollback; for extreme rare faults, preserve actionable diagnostics (logs, snapshots, recovery checklists) for human or agent intervention rather than forcing 100% automated self-healing.
-- **Deliver in clean slices.** Split large uncoupled changes into focused commits or conflict-free, independently verifiable PRs.
+- **主路径保持清晰简洁**：信任类型系统、Schema、所有权与上游既定契约提供的保证，只对真实存在的外部边界与明确前提做必要校验。
+- **拒绝无根据的防御性复杂度**：不为假想场景堆叠冗余兜底、层层防御分支、重复状态机或双轨兼容；仅当现有调用方、持久化数据或明确承诺需要兼容时保留过渡层，并写明清理条件。
+- **按 ROI 分层兜底**：把主路径做稳；低频边界优先 Fail-closed 阻断并确保干净回滚；极少数极端故障保留完整可诊断现场（日志、快照、恢复清单），交由人工或 Agent 介入对账修复，不强求全链路 100% 自动自愈。
+- **小粒度清晰提交**：较大且解耦的改动拆为职责单一的 commit，需求推进优先零冲突、可独立验证的小粒度 PR。
 
-## Risk-Proportionate Verification
+## 按风险分级验证
 
-- **Match effort to risk.** For localized low-risk edits, run the narrowest relevant check. For risky behavior changes (parsing, state machines, concurrency, persistence, public contracts, security), reproduce the failure or write a focused failing test before implementing.
-- **No hollow tests.** Do not write tests that merely mirror constants, mocks, or implementation details. Retain regression tests based on real defect-detection value and maintenance cost.
-- **Fail closed and attribute honestly.** Never silently skip required checks or treat mocks/fixtures as end-to-end production proof. When pre-existing failures occur, verify against a clean base to separate baseline issues from newly introduced regressions.
-- **Re-validate after changes.** A new HEAD invalidates prior check and review results; re-run affected checks on the final commit before handoff.
+- **验证力度匹配改动风险**：局部低风险改动运行最聚焦的检查；高风险行为改动（解析、状态机、并发、持久化、对外契约、安全）先复现问题或补写聚焦失败测试再修改。
+- **不写空壳测试**：不写只核对常量、纯 Mock 镜像或绑定内部实现细节的测试；回归测试按真实防错价值与维护成本保留。
+- **诚实归因，不静默跳过**：不跳过关键检查，不把 Mock 或夹具当作生产端到端证明；遇到存量失败先在干净基线核对，明确区分基线问题与新引入回归。
+- **新提交必重验**：产生新 HEAD 后，先前的检查与评审结果失效，交付前重跑受影响的验证项。
 
-## Evidence-Backed Review
+## 实证型代码评审
 
-- Report only actionable findings whose avoided harm justifies the fix cost, citing the concrete trigger path, violated contract, and impact.
-- Present unverified suspicions as questions or verification gaps rather than confirmed defects; separate optional nits from defects.
-- When responding to automated review or linter comments, verify each claim against code and context before editing; fix valid issues and push back on false positives rather than adding noisy workarounds.
+- 只报告修复收益大于成本的可执行问题，说明具体触发路径、违背的契约与实际影响。
+- 未经验证的怀疑以问题或验证缺口提出，不伪装为已确认缺陷；将可选风格建议与真实缺陷明确分开。
+- 处理自动评审或 Linter 意见时，先结合源码和上下文核实真伪：真实问题就修，误报直接据理回应，不堆砌噪音绕过。
 
-## Finish
+## 收尾汇报
 
-Report the concrete outcome, exact verification commands and results on the final HEAD, and any residual gap or baseline issue.
+交付时说明最终结论、在最终 HEAD 上执行的确切验证命令与结果，以及残留缺口或基线问题。

@@ -1,37 +1,40 @@
 ---
 name: writing
-description: Write, rewrite, structure, or polish articles, essays, technical deep-dives, notes, and documentation with clear structure, restrained prose, primary-source rigor, and minimalist visual presentation.
+description: 撰写、重写、梳理或打磨各类深度长文、博客、随笔、分析报告、笔记与技术文档，兼顾独立成篇结构、克制母语表达、一手权威引用与极简排版。
 ---
 
-# Writing
+# 写作规范
 
-Produce standalone, publication-grade writing that communicates ideas, causal chains, and tradeoffs directly—without generic AI boilerplate, forced templates, or visual clutter.
+产出可独立发表、结构扎实、表达克制的长文与文档：直击核心机制、因果链与权衡取舍，杜绝 AI 套话、翻译腔与视觉噪音。
 
-## Modes
+## 工作模式
 
-- **Outline / Plan:** propose angle, core question, section progression, visual slots, and key sources; do not rewrite the full piece until aligned.
-- **Draft / Rewrite:** write or restructure the document directly, honoring repository conventions and verifying builds or visuals when applicable.
-- **Review / Polish:** audit read-only or edit for logical gaps, prose clichés, citation rigor, and layout clarity.
+- **构思 / 大纲**：先对齐切入角度、核心问题、章节推进、配图位置与关键来源，确认后再动笔重写。
+- **撰写 / 重写**：直接完成成稿或结构重排，遵守目标仓库约定并在需要时完成构建与渲染核验。
+- **审校 / 润色**：只读审查或按要求精修，重点排查逻辑断点、语感瑕疵、引用严谨度与版面清晰度。
 
-## Structure & Narrative
+## 结构与叙事
 
-- **Standalone clarity.** Treat every piece as independently publishable. Avoid hidden cross-page reading dependencies; when mentioning adjacent concepts, state only the direct interface, relationship, or constraint needed to understand the current point rather than expanding their full background.
-- **Open directly on substance.** Start with the core object, thesis, or question. Skip throat-clearing background, promotional praise, writing intent, and "in this article / below" roadmaps.
-- **Organic progression.** Organize sections along real causal, dependency, or analytical lines rather than fixed templates. When tracing evolution across approaches, frame newer solutions as uncovering and solving historical bottlenecks rather than older ones awkwardly "hitting a wall." Use examples only when they clarify a mechanism or judgment—never for artificial symmetry.
-- **No cross-medium repetition.** Prose, tables, and visuals divide labor: visuals clarify structure and relationships, tables compare key decision dimensions, and prose carries causality, nuance, and tradeoffs.
+- **单篇独立成篇**：每篇都按可单独发布的标准来写，不制造跨页阅读依赖（不写「先看某篇 / 详见某章」）。提到相邻概念时，只交代理解当前问题所需的直接接口、关系或约束，不偏题展开其内部全貌。
+- **开门见山**：开篇直接界定对象与核心问题，不写泛泛背景铺垫、宣传性评价、写作意图或「本文将 / 下文将」式导读。
+- **自然推进，不套模板**：章节按内在因果、依赖或分析维度展开。讲多代方案演进时，体现「新方案发现了既有方式的局限并给出解法」，避免生硬的“旧方式撞墙”。例子只在帮助理解机制或判据时使用，不为形式对称硬塞。
+- **图文表分工**：图表达结构与关系，表对比关键维度，正文承担因果推导、前提条件与工程代价，不在同一页换一种形式复述同一结论。
 
-## Prose Craft & Emphasis Rhythm
+## 文风、节奏与分级强调
 
-- **Clear, restrained register.** Match tone to the piece (e.g., academic-blog precision for deep-dives, crisp narrative for essays) using concrete, concise language and consistent terminology across the entire document.
-- **Ban AI prose clichés.** Cut corporate/PM buzzwords, empty "not A, not B, but C" antitheses, meta-signposts ("simply put / notably"), and repetitive mechanical transitions ("To address this / Facing such scenarios / Therefore...") across consecutive sections.
-- **Breathing paragraphs & staged emphasis.** Vary section openings and separate problem framing from core arguments. Surface each section's key conclusion in a short standalone paragraph with targeted **bolding** instead of burying it inside a wall of text; split clean two-party contrasts or responsibilities into a crisp two-bullet list. Group closely related points rather than shattering prose into single-sentence fragments.
+- **平实克制的母语表达**：随体裁把握分寸（技术长文兼顾博客流畅感与学术精准，随笔注重叙事自然），全篇术语和译名统一，首次出现的英文概念附原词。
+- **剔除 AI 套话、翻译腔与端架子重词**：
+  - 禁用职场/汇报黑话（`兜底 / 打通 / 赋能 / 抓手 / 搞定 / 承接需求`）、空洞反向排比（`不是 A，也不是 B，而是 C`）以及连续多节重复的机械过渡词（`为此 / 针对这类场景 / 面对这类问题 / 应对这一局限`）。
+  - 警惕英文直译与口号词，改用平实自然的中文表达：如 `工程纪律` → `处理要点 / 实践要点`，`流式交付` → `流式输出 / 流式响应`，`铁律 / 缺一不可` → `原则 / 关键点`，非数学证明语境少用 `不变量`、`治理`、`全景`。
+- **呼吸分段与分级强调**：错开各节起笔，背景与核心观点自然拆段。每节最关键的一句判断用**独立短段 + 精准加粗**托出，不埋在大段末尾；清晰的二元职责切分或对照可拆成两行无序列表；紧密相关的并列要点归并为一段或列表，不切碎成单句孤段。
 
-## Evidence & Citations
+## 证据与引用
 
-- **Primary sources only.** Back key claims, frameworks, and data exclusively with necessary primary sources—original papers, official blogs/docs/reports, authoritative institutions, or first-party source code. Avoid citing personal books, secondary compilations, or derivative notes, and skip footnotes for common fundamentals.
-- **Verifiable and honest.** Use clean inline markers (`[1]`) matching a bottom reference list ordered by first appearance. Verify external URLs return `HTTP 200`, quote official wording verbatim, and explicitly label author-constructed examples or qualitative diagrams.
+- **只引一手权威来源**：关键定义、实证结论与数据只引用必要的原始论文，或 OpenAI、Anthropic、Google 等一线平台与权威机构的官方博客、文档和一手源码；不引个人书籍或二手整理笔记，通用常识不凑脚注。
+- **外链实测与口径诚实**：正文用 `[1]` 对应文末按首次出现排序的参考列表，所有外链实测可访问（`HTTP 200`）；官方引文保持原样，作者自拟示例或定性示意明确标出。
 
-## Minimalist Presentation & Visuals
+## 极简排版与送审前自检
 
-- **Standard Markdown first.** Write tables, ordered/unordered lists, blockquotes, and citations in clean standard Markdown so the site typography renders consistent borderless horizontal-rule tables, optically centered list markers, and clickable footnotes—avoid hand-coded HTML table shells or decorative boxed counters.
-- **Restrained diagrams & visual finish gate.** When diagrams add real clarity beyond prose or tables, pair with `diagram-design` (ByteByteGo flow clarity × 3Blue1Brown concrete intuition, 90/10 single accent, strict node budgets, and real-browser light/dark/mobile visual inspection).
+- **优先写纯标准 Markdown**：表格、有序/无序列表、引用块与 `[N]` 角标均写干净的标准 Markdown，把无框横线表、居中列表与可点击角标交给站点排版层呈现，不手写多余 HTML 表格壳或装饰性方框编号。
+- **克制配图**：仅在图示比文字和表格多传达有效信息时配图，并遵循 `diagram-design`（ByteByteGo 清晰流向 × 3Blue1Brown 具象机制、90/10 单强调色、节点预算与真实浏览器双主题验收）。
+- **母语朗读复核（送审前必做）**：初稿完成后，单独抽出**全部 H2/H3 标题、每段首句与加粗核心句**通读一遍，自问「如果资深工程师用中文写博客跟同事讲这件事，会真的说出这个标题和这句表达吗？」凡是直译词、口号词或生硬过渡，先改顺再交付。

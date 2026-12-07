@@ -1,50 +1,50 @@
 ---
 name: diagram-design
-description: Design and craft publication-grade technical diagrams and mechanism visuals (inline SVG or standalone HTML/SVG) combining ByteByteGo architectural clarity with 3Blue1Brown concrete visual intuition, strict complexity budgets, and mandatory real-browser visual verification.
+description: 设计并绘制出版级技术架构图与机制示意图（内联 SVG 或独立 HTML/SVG），融合 ByteByteGo 的清晰流向与 3Blue1Brown 的具象直觉，严守复杂度预算与真实浏览器双主题验收。
 ---
 
-# Diagram Design
+# 图示设计规范
 
-Create crisp, publication-grade static diagrams that teach a mechanism or architecture at a glance—avoiding default Mermaid slop, rainbow multi-color boxes, and cluttered arrow tangles.
+绘制一眼看懂机制与架构的静态出版级图示，摒弃默认的粗糙 Mermaid 框图、花哨多色盒与杂乱交错的箭头。
 
-## Style Anchor: ByteByteGo × 3Blue1Brown
+## 风格锚点：ByteByteGo × 3Blue1Brown
 
-- **ByteByteGo clarity:** explicit zones/trust boundaries, numbered step badges, left-to-right or top-to-bottom reading flow, and immediately scannable component roles.
-- **3Blue1Brown intuition:** make invisible mechanics concrete—draw probability bars, growing context tapes, event buffers, queue slots, or side-by-side hit/miss and congested/isolated comparisons instead of generic empty rectangles.
-- **Editorial restraint (90/10 rule):** keep **90% of the canvas neutral grayscale/surface** and reserve **10% for a single semantic accent color**. Accent is an editorial spotlight, not a category flag—coloring 5 boxes erases the signal.
+- **ByteByteGo 的架构清晰度**：明确的分区与信任边界、编号步骤圆标、自左向右或自上而下的清晰主线，组件职责一眼可辨。
+- **3Blue1Brown 的具象直觉**：把抽象的内部机理画出来——用概率分布柱、逐轮拉长的上下文磁带、事件缓冲队列、离散槽位或并列命中/失效对照替代空洞的文字方框。
+- **90/10 克制配色**：画面 **90% 保持中性灰白骨架**，仅留 **10% 给单一语义强调色**。强调色是引导视线的焦点聚光灯，不是分类标签——给 5 个节点同时涂强调色等于抹掉全部信号。
 
-## Philosophy & Complexity Budget
+## 减法原则与复杂度预算
 
-The highest-quality edit to a diagram is usually deletion. Before drawing, ask: *Will a reader learn more from this visual than from a crisp paragraph or table?* If not, use prose or a table instead.
+画图时最高价值的操作往往是做减法。动笔前先问一句：**读者看这张图，能否比读一段好文字或一张表学到更多？** 如果不能，就直接用文字或表格。
 
-| Dimension | Hard Budget (per diagram) |
+| 维度 | 单图上限 |
 | --- | --- |
-| Primary nodes | ≤ 9 (split into overview + detail if higher) |
-| Arrows / transitions | ≤ 12 (remove edges already implied by layout) |
-| Accent focal elements | 1–2 focal nodes or one primary loop |
-| Target visual density | ~4/10 (complete yet breathable without a guide) |
+| 核心节点数 | ≤ 9（超出则拆成「总览 + 局部细节」两张图） |
+| 连线 / 转移数 | ≤ 12（位置布局已能表达的关系不加多余连线） |
+| 强调色焦点元素 | 1–2 个焦点节点，或一条主反馈闭环 |
+| 目标视觉密度 | 约 4/10（信息完整但留白充裕，无需图例说明书） |
 
-## Pattern Selection (Semantic First)
+## 选型顺序：语义先于版型
 
-Pick the diagram structure from the underlying mechanism, not habit. Read [`references/common-patterns.md`](references/common-patterns.md) when planning concrete layouts, primitives, and anti-patterns for common types:
+先确定要表达的核心机制，再查阅 [`references/common-patterns.md`](references/common-patterns.md) 选用对应布局骨架、具象原语与反模式清单：
 
-- **Flow & pipeline:** Request–response dispatch, streaming buffer + gate, multi-stage data flow
-- **Loops & lifecycles:** Closed observation–action loop with runtime boundary, state machine
-- **Contrasts & topologies:** Side-by-side before/after or hit/miss, 2×2 / 3-column topology grid, paired policy traces
-- **Capacity & growth:** Growing state/context tape, fan-in queue/bottleneck, layered trust boundaries
+- **流向与流水线**：请求—响应分流、流式缓冲与终止门禁、多阶段数据流
+- **闭环与生命周期**：带运行时围栏的观测—动作闭环、状态机迁移
+- **对比与拓扑**：并列前后/命中失效对比、2×2 或三列拓扑矩阵、双路规则判定轨迹
+- **容量与增长**：序列/状态增长磁带、多源汇入队列瓶颈、分层架构与信任边界
 
-## Mandatory SVG Geometry & Connector Rules
+## SVG 几何与连线要点
 
-1. **4px alignment & paint order.** Place box origins, sizes, and gaps on a 4px grid. Draw zones first, then connectors, then node cards and foreground labels so lines never cut across boxes.
-2. **Clean orthogonal or gentle curves.** Use orthogonal rounded elbows (`r=6–8`) or smooth single-bend curves; avoid messy diagonal crossings. Keep parallel routes ≥ 12px apart.
-3. **Spread fan-out attachments.** Multiple edges leaving or entering one box edge must attach at evenly spaced points (`L * k / (N + 1)`, ≥ 12px apart), never stacked on one point.
-4. **No box transit.** Never route a connector behind or through an unrelated intermediate node; reroute around it.
-5. **Opaque label chips.** Any label near or crossing a line must sit on an opaque background chip matching the surface fill with visible padding—never let a stroke cut through text or let a chip overlap a node border.
-6. **Semantic tokens & accessibility.** Consume host CSS semantic variables only (zero hard-coded hex colors) so light and dark themes work automatically. Include `role="img"`, unique `<slug>-t` / `<slug>-d` IDs via `aria-labelledby`, `<title>` as the first child of `<svg>`, a content-focused `<desc>`, valid XML, and no blank lines inside inline `<svg>` blocks in Markdown.
+1. **4px 对齐与绘制顺序**：节点坐标、尺寸与间距尽量落在 4px 网格上；按「外层分区 → 连线 → 节点卡片与前景文字」顺序绘制，确保线条落在节点下方不穿透框体。
+2. **正交折线或单弯曲线**：优先采用带圆角（`r=6–8`）的正交折线或平滑单弯曲线，避免杂乱斜线交叉；平行线路间隔至少 12px。
+3. **分散挂点**：同一条边引出或汇入多根连线时，按 `L * k / (N + 1)` 均匀错开挂点（间距 ≥ 12px），不堆在同一点。
+4. **禁止穿行无关节点**：连线不得从非终点节点背后或内部穿过，必须绕行。
+5. **线上标注加不透明底板**：压线或靠近线条的文字标签须放在与画布同底的不透明底板上并留出内边距，绝不允许线条穿字或底板遮挡节点边框。
+6. **语义变量与可访问性**：颜色全部消费宿主 CSS 语义变量（零硬编码十六进制色值），自动适配浅/深色；`<svg>` 须带 `role="img"`、唯一 `<slug>-t` / `<slug>-d` 的 `aria-labelledby`（`<title>` 放首位，`<desc>` 说明内容而非坐标）、合法 XML，且内联在 Markdown 中时源码无空行。
 
-## Mandatory Visual Finish Gate
+## 真实浏览器视觉验收
 
-Never declare a diagram done from source inspection or build success alone:
-1. Render in a real browser (pair with `web-verification` if starting a local server) and capture 2x screenshots in **light mode**, **dark mode**, and **narrow mobile (~390px)** width.
-2. Inspect every rendered diagram directly for text clipping/overflow, line-through-text, misaligned markers, weak contrast, and horizontal page overflow.
-3. Fix any visual flaw and re-capture until clean; keep scratch screenshots outside the Git repository.
+不把源码无报错或站点构建通过等同于图示合格：
+1. 在真实浏览器中渲染页面（需要本地起服时配合 `web-verification`），以 2x 分辨率截取**浅色、深色与窄屏（~390px）**画面。
+2. 逐张肉眼检查：有无文字溢出或截断、线条穿字、箭头错位、对比度不足或页面横向溢出。
+3. 发现瑕疵立刻修正并重拍复核；临时验收截图留在 Git 仓库之外。
