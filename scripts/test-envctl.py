@@ -279,7 +279,7 @@ class EnvctlTests(unittest.TestCase):
     def test_curated_skills_quality_gate(self):
         skills_dir = ROOT / "launch" / "skills"
         catalog = envctl.list_catalog_skills(skills_dir)
-        self.assertEqual(set(catalog.keys()), {"engineering-quality", "frontend-design", "web-verification"})
+        self.assertEqual(set(catalog.keys()), {"engineering-quality", "frontend-design", "web-verification", "writing"})
         for name, skill_path in catalog.items():
             skill_md = (skill_path / "SKILL.md").read_text(encoding="utf-8")
             lines = skill_md.splitlines()
@@ -315,6 +315,7 @@ class EnvctlTests(unittest.TestCase):
             self.assertEqual(states["engineering-quality"], "outdated")
             self.assertEqual(states["frontend-design"], "missing")
             self.assertEqual(states["web-verification"], "missing")
+            self.assertEqual(states["writing"], "missing")
             self.assertEqual(before["targets"][0]["extra"], ["doc-coauthoring"])
 
             rc = envctl.run_skills_sync(
