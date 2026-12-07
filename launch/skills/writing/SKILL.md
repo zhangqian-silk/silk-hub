@@ -34,4 +34,4 @@ Produce standalone, publication-grade writing that communicates ideas, causal ch
 ## Minimalist Presentation & Visuals
 
 - **Standard Markdown first.** Write tables, ordered/unordered lists, blockquotes, and citations in clean standard Markdown so the site typography renders consistent borderless horizontal-rule tables, optically centered list markers, and clickable footnotes—avoid hand-coded HTML table shells or decorative boxed counters.
-- **Restrained diagrams & visual finish gate.** When adding diagrams (e.g., SVG), pair clear flow with concrete visual intuition, using **90% neutral surface/grayscale + 10% single semantic accent** (no rainbow multi-color boxes or hard-coded colors) and opaque backing chips behind line-crossing labels. After editing layout styles or visuals, inspect rendered light, dark, and narrow-mobile (~390px) views in a real browser before handoff.
+- **Restrained diagrams & visual finish gate.** When diagrams add real clarity beyond prose or tables, pair with `diagram-design` (ByteByteGo flow clarity × 3Blue1Brown concrete intuition, 90/10 single accent, strict node budgets, and real-browser light/dark/mobile visual inspection).

@@ -279,7 +279,10 @@ class EnvctlTests(unittest.TestCase):
     def test_curated_skills_quality_gate(self):
         skills_dir = ROOT / "launch" / "skills"
         catalog = envctl.list_catalog_skills(skills_dir)
-        self.assertEqual(set(catalog.keys()), {"engineering-quality", "frontend-design", "web-verification", "writing"})
+        self.assertEqual(
+            set(catalog.keys()),
+            {"diagram-design", "engineering-quality", "frontend-design", "web-verification", "writing"},
+        )
         for name, skill_path in catalog.items():
             skill_md = (skill_path / "SKILL.md").read_text(encoding="utf-8")
             lines = skill_md.splitlines()
@@ -291,6 +294,8 @@ class EnvctlTests(unittest.TestCase):
             self.assertLessEqual(total_bytes, 64 * 1024, f"{name} exceeds 64KB bloat budget")
         helper = skills_dir / "web-verification" / "scripts" / "with_server.py"
         self.assertTrue(helper.is_file())
+        patterns_ref = skills_dir / "diagram-design" / "references" / "common-patterns.md"
+        self.assertTrue(patterns_ref.is_file())
 
     def test_skills_inspect_and_sync_preserves_extras(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -312,6 +317,7 @@ class EnvctlTests(unittest.TestCase):
             before = envctl.inspect_skills(envctl.DEFAULT_SKILLS_DIR, targets=targets, home=root)
             self.assertEqual([t["target"] for t in before["targets"]], ["codex"])
             states = {s["name"]: s["status"] for s in before["targets"][0]["skills"]}
+            self.assertEqual(states["diagram-design"], "missing")
             self.assertEqual(states["engineering-quality"], "outdated")
             self.assertEqual(states["frontend-design"], "missing")
             self.assertEqual(states["web-verification"], "missing")
