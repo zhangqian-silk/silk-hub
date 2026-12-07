@@ -269,7 +269,7 @@ ssh -T git@github.com || true
 ### 4.4 AI CLI 收口、Agent Skills 同步与按需 Magpie 网关
 
 - Codex / Claude Code 的三层归属排查、清理 `~/.local/bootstrap-node` 以及可选 Magpie 网关接入，统一见专项手册 [AI CLI 与 Magpie 模型网关](./AI-CLI.md)。
-- 装好 AI CLI 后，运行 `python3 launch/tools/envctl.py skills status` 与 `skills sync` 同步仓库精选的 3 个高信噪比 Skill（`engineering-quality`、`frontend-design`、`web-verification`），并按需引入 `launch/config/global-agents-rules.md` 通用工程规则，详见 [Agent Skills 与工程规范](./Skills.md)。
+- 装好 AI CLI 后，运行 `python3 launch/tools/envctl.py skills status` 与 `skills sync` 同步仓库精选的 4 个高信噪比 Skill（`engineering-quality`、`frontend-design`、`web-verification`、`writing`），并按需引入 `launch/config/global-agents-rules.md` 通用工程规则，详见 [Agent Skills 与工程规范](./Skills.md)。
 
 ### 4.5 Docker（可选）与服务器/工作站持久化底座
 

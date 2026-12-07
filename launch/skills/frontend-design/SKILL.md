@@ -16,7 +16,8 @@ Build interfaces that feel deliberately crafted for the product and audience rat
 ## Anti-Slop Discipline
 
 Avoid default template patterns that make pages look generic or artificial:
-- Do not stack decorative purple/neon gradients, glassmorphism cards-inside-cards, arbitrary glowing borders, or filler metric cards that carry no real user value.
+- Do not stack decorative purple/neon gradients, glassmorphism cards-inside-cards, arbitrary glowing borders, rainbow multi-color diagram boxes, decorative boxed step counters, or filler metric cards that carry no real user value.
+- For editorial, documentation, and technical diagrams, favor minimalist typography (borderless horizontal-rule tables, optically centered list markers) and a restrained **90% neutral surface/grayscale + 10% single semantic accent** palette, with opaque backing chips behind line-crossing labels.
 - Do not invent placeholder dashboards, fake KPI numbers, or verbose marketing copy; show the actual product workflow, content, or realistic domain data.
 - Keep layouts intentional: establish one clear primary action and reading flow per view; match density to the task (compact for operational tools, generous breathing room for editorial or landing surfaces).
 - Do not add captions under self-explanatory visuals or decorative motion that slows down routine work. Prefer subtle state-explaining transitions and respect `prefers-reduced-motion`.
