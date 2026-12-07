@@ -1,40 +1,40 @@
 ---
 name: frontend-design
-description: Design, implement, polish, or review web interfaces with cohesive visual craft, anti-slop discipline, accessibility, and mandatory real-browser visual verification.
+description: 设计、实现、打磨或评审 Web 界面，坚持反 AI 模板化、设计变量与无障碍规范，并在真实浏览器完成多视口与浅深色视觉验收。
 ---
 
-# Frontend Design
+# 前端视觉与交互设计
 
-Build interfaces that feel deliberately crafted for the product and audience rather than assembled from generic AI templates. Preserve an established product's visual language unless a redesign is explicitly requested.
+打造贴合产品气质与使用场景的界面，避免拼凑通用 AI 模板。除非明确要求重设计，否则优先延续既有产品的视觉语言。
 
-## Modes
+## 工作模式
 
-- **Design:** propose layout hierarchy, visual direction, typography, palette roles, and key interaction states; do not edit code unless requested.
-- **Implement / Polish:** build or refine the surface and verify it visually in a real browser.
-- **Review:** inspect code and rendered output read-only and report concrete visual, UX, or accessibility findings.
+- **设计阶段**：给出布局层级、视觉方向、排版字号、语义配色角色与关键交互状态；未经要求不直接改代码。
+- **实现 / 打磨**：完成界面编码或精修，并在真实浏览器里做视觉验收。
+- **评审阶段**：严格只读检查源码与渲染结果，输出具体的视觉、交互或无障碍问题。
 
-## Anti-Slop Discipline
+## 反 AI 模板化负面清单
 
-Avoid default template patterns that make pages look generic or artificial:
-- Do not stack decorative purple/neon gradients, glassmorphism cards-inside-cards, arbitrary glowing borders, rainbow multi-color diagram boxes, decorative boxed step counters, or filler metric cards that carry no real user value.
-- For editorial, documentation, and technical diagrams, favor minimalist typography (borderless horizontal-rule tables, optically centered list markers) and a restrained **90% neutral surface/grayscale + 10% single semantic accent** palette, with opaque backing chips behind line-crossing labels.
-- Do not invent placeholder dashboards, fake KPI numbers, or verbose marketing copy; show the actual product workflow, content, or realistic domain data.
-- Keep layouts intentional: establish one clear primary action and reading flow per view; match density to the task (compact for operational tools, generous breathing room for editorial or landing surfaces).
-- Do not add captions under self-explanatory visuals or decorative motion that slows down routine work. Prefer subtle state-explaining transitions and respect `prefers-reduced-motion`.
+避免那些让页面显得廉价、千篇一律的套路：
+- 不堆砌装饰性紫/霓虹渐变、套娃毛玻璃卡片、无意义发光边框、彩虹多色图示框、带底色装饰性数字方框，或毫无信息量的凑数指标卡。
+- 不编造假仪表盘、假 KPI 或空洞营销文案；直接呈现真实业务流、真实内容或贴近领域的数据。
+- 编辑型文档与技术图示优先极简印刷风（无外框横线表、视觉居中列表）与 **90% 中性灰白 + 10% 单语义强调色**，压线标注配不透明底板防穿字。
+- 保持布局克制：每个视图只有一个清晰主操作与阅读动线；信息密度匹配场景（工具页紧凑高效，长文与展示页留白舒展）。
+- 不为不言自明的视觉硬加图注，也不加拖慢日常操作的炫技动效；过渡动画仅用于解释状态变化，并尊重 `prefers-reduced-motion`。
 
-## System & Accessibility Rules
+## 设计系统与无障碍原则
 
-- **Reuse before inventing.** Adopt existing design tokens, components, and CSS variables first; centralize any new colors, spacing, radii, and elevation values.
-- **Semantic palette.** Define explicit roles for foreground, background, surface, border, muted text, accent, success, warning, and destructive states with legible contrast in both light and dark modes (where supported).
-- **Real states.** Handle hover, focus-visible, active, disabled, loading, empty, error, and long-text overflow states cleanly.
-- **Container-aware & keyboard-usable.** Build layouts responsive to both container and viewport widths (desktop and narrow mobile); prefer semantic HTML, native controls, proper labels, and full keyboard navigation.
+- **先复用再新建**：优先采用已有设计变量、组件与 CSS 变量；新增颜色、间距、圆角与层级值统一收口管理，不散落硬编码魔法数。
+- **语义化配色**：明确定义前景、背景、次级底、边框、弱化文字、强调色及成功/警告/危险语义角色，保证浅色与深色模式下文字与图形对比度清晰可读。
+- **覆盖真实状态**：妥善处理悬停、键盘聚焦（`focus-visible`）、激活、禁用、加载、空态、错误与超长文本溢出。
+- **响应式与键盘可用**：同时适配桌面端与窄屏移动端（~390px）；优先使用语义化 HTML、原生表单控件、清晰无障碍标签与完整键盘导航。
 
-## Mandatory Visual Finish Gate
+## 真实浏览器视觉验收
 
-Do not declare a UI implementation or polish task done solely because code compiles or unit tests pass:
-1. Render the changed surface in a real browser (pair with `web-verification` when starting a local dev server or driving interactions).
-2. Capture and inspect rendered views across **desktop and narrow/mobile widths**, and **both light and dark themes** when the app supports theming.
-3. Check directly from the rendered result for clipping, horizontal overflow, misaligned columns, weak contrast, broken icons/fonts, and console/network errors.
-4. Fix any visual defects found and re-inspect before handoff. Keep temporary evidence screenshots outside the Git repository unless explicitly requested.
+绝不因为代码编过或单测通过就宣布前端改动完成：
+1. 在真实浏览器中打开改动页面（需起本地服务时配合 `web-verification`）。
+2. 在**桌面端与窄屏移动端**、以及**浅色与深色主题**（若支持）下截图检查。
+3. 直接对照渲染图核查裁切、横向溢出、列对齐偏差、弱对比度、图标/字体异常以及控制台与网络报错。
+4. 发现视觉问题修复并重拍后再交付；临时截图保存在 Git 仓库之外。
 
-If browser rendering is genuinely unavailable in the environment, disclose that verification gap explicitly instead of claiming visual confirmation.
+若运行环境确实缺少浏览器能力，如实说明验证缺口，不声称已完成视觉确认。

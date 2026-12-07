@@ -1,44 +1,44 @@
 ---
 name: web-verification
-description: Verify web applications in a real browser with deterministic local-server lifecycle management, rendered-state assertions, console/network checks, and multi-viewport visual evidence.
+description: 在真实浏览器中验证 Web 应用，提供跨平台本地服务生命周期管理、渲染状态断言、控制台/网络报错排查与多视口视觉取证。
 ---
 
-# Web Verification
+# Web 真实浏览器验证
 
-Verify web behavior against real rendered browser state rather than source inspection or mocked unit tests alone. Keep the user's repository as the current working directory.
+对照浏览器真实渲染状态验证 Web 行为，而不只凭源码阅读或纯 Mock 单测下结论。操作过程中保持用户仓库为当前工作目录。
 
-## Tool Selection (Tool-Agnostic Priority)
+## 浏览器驱动选择（工具无关优先级）
 
-Choose the best available browser driver in the current environment instead of hard-requiring a single CLI:
-1. **Native agent browser tool or browser MCP** (e.g., built-in browser tool, Playwright MCP, Chrome DevTools MCP) when available.
-2. **Project Playwright / Chromium runner** (e.g., `npx playwright`, existing e2e harness, or focused Playwright script).
-3. **`browser-use` CLI** when installed and neither (1) nor (2) is available.
+优先选用当前环境现成可用的浏览器能力，不绑死单一外部 CLI：
+1. **当前 Agent 原生浏览器工具或浏览器 MCP**（如内置浏览器工具、Playwright MCP、Chrome DevTools MCP）。
+2. **项目自带 Playwright / Chromium 运行器**（如 `npx playwright`、已有 E2E 套件或聚焦脚本）。
+3. **本机已安装的 `browser-use` CLI**（前两项不可用时）。
 
-If no browser runtime is available, do not install external packages without authorization; report the missing capability clearly, complete independent static/unit checks, and distinguish source-based findings from real browser evidence.
+若环境中确实没有可用浏览器运行时，未经授权不擅自安装外部包；清晰说明环境缺失，完成能做的静态与单元测试，并明确区分源码核查与真实浏览器证据。
 
-## Local Server Lifecycle
+## 本地服务生命周期管理
 
-When the app requires one or more local servers, resolve the absolute directory containing this `SKILL.md` into `SKILL_ROOT` and run the bundled server helper (cross-platform process-group isolation, port readiness wait, early-exit log excerpt, automatic teardown):
+需要启动一个或多个本地服务时，定位本 `SKILL.md` 所在的绝对目录 `SKILL_ROOT`，使用内置跨平台起服脚本（支持进程组隔离、端口就绪等待、异常退出日志摘录与自动清理）：
 
 ```bash
 python3 "$SKILL_ROOT/scripts/with_server.py" --help
 python3 "$SKILL_ROOT/scripts/with_server.py" \
   --server "npm run dev" --port 5173 \
-  -- <verification command>
+  -- <验证命令>
 ```
 
-## Verification Procedure
+## 验证步骤
 
-1. **Inspect before acting:** load the target URL, wait for network/UI settle, and inspect the actual DOM or rendered screenshot rather than guessing selectors.
-2. **Exercise the real user flow:** perform one logical action at a time, wait for navigation or state transition, and assert the resulting UI state, network response, or persisted data—never claim success from a click alone.
-3. **Check runtime health:** capture and fail on unexpected `console.error`, uncaught `pageerror`, or failing application HTTP requests.
-4. **Capture proportionate visual evidence:** for UI or layout changes, verify across **desktop and narrow/mobile widths**, and **light and dark themes** (plus keyboard navigation or zoomed/large text where relevant). Save temporary screenshots **outside the Git repository** (e.g., `/tmp` or scratch directory) so they never pollute commits.
+1. **先观察再操作**：打开目标 URL、等待网络与界面稳定，查看实际 DOM 或渲染截图，不盲猜选择器。
+2. **走真实用户路径**：一次执行一个逻辑操作，等待跳转或状态变化，断言真实 UI 状态、接口返回或持久化结果，不把“点到了按钮”当作功能成功。
+3. **检查运行健康度**：捕获并拦截意外的 `console.error`、未捕获 `pageerror` 与异常 HTTP 请求失败。
+4. **按需留存视觉证据**：涉及 UI 或布局改动时，检查**桌面端与窄屏移动端**以及**浅色与深色主题**（必要时补查键盘导航与大字号）；临时截图保存在 **Git 仓库之外**（如 `/tmp` 或临时目录），避免污染提交。
 
-## Safety & Honesty Boundaries
+## 安全与诚实边界
 
-- Ask for user handoff before entering credentials, MFA, payment, publishing, or destructive external actions; clarify ambiguous authenticated accounts before acting.
-- Clearly label verification scope: mock/fixture/loopback runs prove UI and integration wiring, not live production end-to-end behavior.
+- 涉及输入凭据、二次验证、支付、对外发布或破坏性操作前，交由用户接管；登录账号不明确时先向用户确认。
+- 如实标注验证范围：Mock、测试夹具或本地回环验证只能证明前端与联调接线正确，不代表线上生产全链路已验证。
 
-## Finish
+## 收尾汇报
 
-Report the exact command and browser driver used, flows verified, console/network status, visual matrix covered, and any environment limitation.
+报告实际使用的浏览器驱动与精确命令、覆盖的用户路径、控制台与网络健康状态、视觉验收矩阵及任何环境限制。

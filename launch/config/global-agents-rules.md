@@ -1,4 +1,4 @@
-# Global Agent Engineering Rules
+# 全局 Agent 工程规则
 
 可复制或按需并入 `~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 或项目级 `AGENTS.md`。这些规则属于长期稳定的个人工程与协作基线，应通过全局指令 100% 确定生效，而不是依赖 Skill 概率触发。
 

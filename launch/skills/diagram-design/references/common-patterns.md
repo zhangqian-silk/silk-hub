@@ -1,75 +1,75 @@
-# Common Technical Diagram Patterns
+# 常用技术图型参考
 
-Reference catalog for `diagram-design`. Choose the pattern that matches the mechanism you are explaining, respect the complexity budget (≤ 9 primary nodes, 1–2 accent focal points), and pair structural clarity (ByteByteGo) with concrete visual intuition (3Blue1Brown).
+`diagram-design` 的按需参考手册。按要解释的机制选用对应图型，守住单图预算（核心节点 ≤ 9、强调色焦点 1–2 处），兼顾 ByteByteGo 的结构清晰度与 3Blue1Brown 的具象直觉。
 
 ---
 
-## 1. Request–Response & Dispatch Flow
+## 1. 请求—响应与分流流水线
 
-- **Use when:** showing how structured inputs enter a processing core and fan out into distinct outcome paths (e.g., API contract → stateless inference → response dispatch).
-- **Layout:** 3-column left-to-right (`Input Zone` → `Focal Core` → `Outcome Dispatch Zone`).
-- **Concrete primitives:** stacked input building blocks on the left; one accented core card in the center (optional probability bar chart or formula); fanned exit paths with dashed lines for error/incomplete branches.
-- **Anti-patterns:** equal visual weight on happy path and error branches; cramming raw JSON blobs inside boxes.
+- **适用场景**：展示结构化输入进入核心处理单元后，按不同结果分流到多条出口（如 API 请求契约 → 无状态推理 → 四类响应分流）。
+- **布局骨架**：自左向右三栏（输入分区 → 中央焦点核 → 出口分流分区）。
+- **具象原语**：左侧堆叠离散输入积木块；中间唯一强调色核心卡片（可配小型概率分布柱或核心公式）；右侧扇形展开出口，异常/截断分支用虚线区分。
+- **常见反模式**：正常路径与异常路径视觉权重相同；在框里硬塞大段原始 JSON。
 
-## 2. Closed Loop with Runtime Boundary
+## 2. 带运行时围栏的闭环
 
-- **Use when:** showing an iterative feedback system constrained by an outer harness, guardrail, or verification gate (e.g., autonomous Agent loop, evaluator–optimizer).
-- **Layout:** outer dashed boundary rectangle enclosing a top forward path (`State → Policy → Gate → Output`) and a bottom feedback return loop (`Action → Verify → Execute → Observation back to State`).
-- **Concrete primitives:** accented primary feedback loop with numbered step rings; opaque label chip on the long bottom return path; explicit rejection/failure loop-back.
-- **Anti-patterns:** unlabeled return arrows; hiding who owns authorization/termination.
+- **适用场景**：展示由外层运行时、护栏或验收门禁约束的迭代反馈系统（如自主 Agent 观测—动作闭环、生成—评估修订回路）。
+- **布局骨架**：外层虚线围栏框住上半部主前向路径（状态 → 决策 → 验收 → 输出）与下半部反馈回流路径（动作 → 校验 → 执行 → 新观测写回状态）。
+- **具象原语**：仅对主反馈回路使用强调色与步骤圆标；底部长回流线上用不透明标签底板交代回传内容；显式画出拒绝/验收未通过的回退路径。
+- **常见反模式**：回流箭头无说明文字；看不清授权检查与终止条件由谁负责。
 
-## 3. Side-by-Side Contrast (Before/After or Hit/Miss)
+## 3. 并列对比（前后对比 / 命中与失效）
 
-- **Use when:** contrasting two architectures or runtime states where spatial comparison tells the whole story (e.g., single-agent shared window vs. multi-agent isolated windows; prefix cache hit vs. cache miss).
-- **Layout:** two equal-width side-by-side panels (or two stacked full-width horizontal tapes for sequence comparison).
-- **Concrete primitives:** align corresponding segments vertically/horizontally so the divergence jumps out; highlight the winning/cached segments with the single accent and mute congested/recomputed segments in neutral fill.
-- **Anti-patterns:** comparing two differently ordered flows; highlighting every single difference instead of the critical divergence.
+- **适用场景**：通过空间对齐直接呈现两种架构或两种运行状态的本质分歧（如单 Agent 共享窗口 vs 多 Agent 隔离窗口；前缀缓存命中 vs 失效重算）。
+- **布局骨架**：左右等宽双面板，或上下叠放两条等宽水平序列条。
+- **具象原语**：让对应段落垂直/水平严格对齐以凸显分歧点；用单一强调色标出优势/命中区段，将拥堵或被迫重算区段降为中性灰底。
+- **常见反模式**：两侧步骤顺序不一致导致无法对齐；把所有细枝末节都高亮，淹没关键分歧。
 
-## 4. Architecture & Trust Boundaries
+## 4. 分层架构与信任边界
 
-- **Use when:** clarifying ownership, security isolation, or what crosses a boundary (e.g., Model Domain vs. Host Runtime; client vs. server responsibilities).
-- **Layout:** 2–3 distinct dashed/tinted zone containers separated by a clear crossing channel with numbered handoff arrows.
-- **Concrete primitives:** uppercase mono zone kickers (`MODEL DOMAIN`, `HOST RUNTIME`); shield/lock linear icons at the validation gate; explicit "proposal only / no side effects" vs. "real execution" boundary callout.
-- **Anti-patterns:** putting components from different trust zones inside one container; ambiguous bidirectional arrows.
+- **适用场景**：厘清系统所有权、安全隔离或跨边界传递内容（如模型推理域 vs 宿主安全执行域、客户端与服务端分工）。
+- **布局骨架**：2–3 个清晰区分的虚线或浅底域容器，中间留出跨边界通道并用带编号箭头标出交接物。
+- **具象原语**：左上角等宽大写英文域标签（如 `MODEL DOMAIN` / `HOST RUNTIME`）；校验关卡配极简线性盾牌/终端图标；标清“只提议、无副作用”与“真实执行”边界。
+- **常见反模式**：把不同信任域的组件放进同一个框里；使用含糊的双向箭头。
 
-## 5. Topology / Pattern Grid (2×2 or 3-Column)
+## 5. 拓扑与模式对比矩阵（2×2 或三列）
 
-- **Use when:** comparing 3–4 canonical structural patterns of equal rank (e.g., 4 workflow topologies; 3 conversation-state continuation architectures).
-- **Layout:** symmetric 2×2 grid or 3 equal columns, each inside its own crisp neutral zone with a numeric kicker (`01`–`04`) and a 1-line tradeoff takeaway at the bottom.
-- **Concrete primitives:** mini self-contained micro-diagrams (3–5 tiny boxes each) sharing identical card height and arrow styles across panels.
-- **Anti-patterns:** inconsistent internal layouts between panels; exceeding 4 panels in one diagram.
+- **适用场景**：并列展示 3–4 种同级经典结构模式（如四种工作流拓扑、三种会话状态续接方式）。
+- **布局骨架**：对称 2×2 网格或三列等宽卡片，每格带序号角标（`01`–`04`）与底部一行权衡总结。
+- **具象原语**：每个分区内嵌 3–5 个微型节点组成的完整小拓扑，全图统一卡片高度与箭头风格。
+- **常见反模式**：各格子内部版式各写各的；单张图强塞超过 4 个分区。
 
-## 6. Stream Assembly & Termination Gate
+## 6. 流式组装与终止门禁
 
-- **Use when:** explaining incremental event streams (SSE, chunked protocols) where partial display differs from committed consumption.
-- **Layout:** left-to-right 4 stages (`Ordered Event Stream` → `Client Buffer` → `Termination Gate` → `Commit vs. Abort`).
-- **Concrete primitives:** stacked monospace event pills highlighting key timestamps (e.g., `TTFT`, `done`); explicit gate card checking `stop_reason` before JSON parsing or side-effect execution.
-- **Anti-patterns:** drawing a single arrow from stream to execution that hides partial-chunk buffering and truncation checks.
+- **适用场景**：解释增量事件流（SSE、分块协议）中「边收边显」与「完结后才可消费」的差异。
+- **布局骨架**：自左向右四段（有序事件流 → 客户端缓冲组装 → 终止状态门禁 → 正常提交 vs 截断阻断）。
+- **具象原语**：左侧堆叠等宽事件胶囊并高亮关键时点（如 `TTFT`、`done`）；显式画出核验 `stop_reason` 的门禁节点，再分流到反序列化执行或阻断半成品。
+- **常见反模式**：事件流直接连到执行节点，掩盖碎片缓冲和截断拦截步骤。
 
-## 7. Growing State / Sequence Tape
+## 7. 状态演进与序列增长磁带
 
-- **Use when:** visualizing how linear growth, window limits, or token budgets behave over time (e.g., multi-turn history concatenation, context window budget `T_in + T_gen ≤ W`).
-- **Layout:** top-to-bottom progression (`Turn 1` → `Storage` → `Turn k`) or a segmented horizontal capacity bar.
-- **Concrete primitives:** discrete token/segment blocks (`x₁`, `y₁`, …, `xₖ`) that visibly lengthen; dashed empty segment for remaining capacity; dimmed segments for historical/invisible tokens vs. accented active input.
-- **Anti-patterns:** writing "context grows linearly" as plain text inside a box without visually showing the lengthening sequence.
+- **适用场景**：直观表现长度线性增长、窗口上限或预算切分（如多轮对话历史逐轮拉长、上下文窗口 `T_in + T_gen ≤ W` 占用分配）。
+- **布局骨架**：自上而下的轮次推进（第 1 轮 → 持久化存储 → 第 k 轮）或整条水平分段容量条。
+- **具象原语**：离散 Token 积木块（`x₁`、`y₁`、…、`xₖ`）肉眼可见地变长；虚线空块代表剩余余量；弱化历史/不可见区间，仅高亮当轮有效输入或输出。
+- **常见反模式**：只在一个方框里写「上下文线性增长」六个字，没有把增长过程画出来。
 
-## 8. State Machine / Lifecycle
+## 8. 状态机与生命周期
 
-- **Use when:** one entity moves through explicit states with guards, waits, retries, and terminal outcomes.
-- **Layout:** left-to-right happy spine with clean orthogonal loop-backs below and terminal failure/cancel states separated clearly.
-- **Concrete primitives:** distinct visual weight for active vs. terminal states; short guard labels on opaque chips; explicit distinction between retryable and terminal outcomes.
-- **Anti-patterns:** spaghetti criss-cross transitions between every pair of states; missing terminal/timeout paths.
+- **适用场景**：单个对象在明确状态间按条件迁移，包含等待、重试与终态。
+- **布局骨架**：自左向右铺平主成功路径，下方用干净的正交折线画重试/回退，右侧明确收束正常与异常终态。
+- **具象原语**：区分活跃态与终态的描边权重；条件守卫标签放在不透明底板上；明确区分可重试失败与终态终止。
+- **常见反模式**：节点之间拉满蛛网斜线；漏画超时或取消出口。
 
-## 9. Fan-in Queue & Bottleneck
+## 9. 多源汇入与队列瓶颈
 
-- **Use when:** multiple producers converge on one constrained resource, reviewer, or rate-limited service where queuing and backpressure matter.
-- **Layout:** fanned sources on the left → explicit slotted queue box → single accented constrained gate → admitted vs. deferred/rejected outputs.
-- **Concrete primitives:** visible discrete queue slots with concrete units/capacity labels; separate evenly spaced fan-in attachment points.
-- **Anti-patterns:** equal-width pipes that hide contention; encoding overload only via red color without text/slot evidence.
+- **适用场景**：多个上游生产方汇入单个受限服务、审核关卡或限流资源，核心在排队、容量与背压。
+- **布局骨架**：左侧多源扇形汇入 → 中间带离散槽位的队列框 → 单一强调色受限瓶颈节点 → 放行与延迟/拒绝双出口。
+- **具象原语**：画出具体队列槽位并标注容量单位（如吞吐/槽位数），汇入箭头均匀分散挂点。
+- **常见反模式**：所有管道等宽导致看不出拥堵；只靠涂红表达过载而缺少槽位与文字依据。
 
-## 10. Paired Policy / Decision Traces
+## 10. 双路判定轨迹与首个分歧点
 
-- **Use when:** showing why two similar inputs diverge under the same ordered ruleset.
-- **Layout:** two parallel horizontal tracks aligned column-by-column under shared ordered rule headers (`Rule 1` … `Rule N`).
-- **Concrete primitives:** explicit status text + shape (`PASS`, `FAIL`, `SKIPPED`, `NOT REACHED`); one accented marker calling out the **first divergence**.
-- **Anti-patterns:** using color-only dots without status words; continuing a blocked trace as if downstream rules still ran.
+- **适用场景**：解释两个相近输入经过同一组有序规则后，为何走向不同结果。
+- **布局骨架**：上方共享有序规则列头（规则 1 … 规则 N），下方两条水平轨迹逐列严格对齐。
+- **具象原语**：每格同时给出清晰状态文字与视觉形态（`通过 / 拒绝 / 跳过 / 未到达`），并用唯一强调色标出**首个分歧点**。
+- **常见反模式**：只画红绿圆点不写状态词；拒绝后的轨迹还继续往下画执行。
