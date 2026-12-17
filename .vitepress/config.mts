@@ -12,7 +12,6 @@ export default defineConfig({
     'README.md',
     'agent.md',
     'travel/_prompt.md',
-    'docs/**/*.md',
     'launch/skills/**/*.md',
     'launch/config/**/*.md'
   ],
