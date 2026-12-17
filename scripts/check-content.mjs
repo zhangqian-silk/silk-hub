@@ -14,7 +14,6 @@ const markdownLintExcludes = [
   'agent.md',
   'web.md',
   'travel/',
-  'docs/',
   'launch/skills/',
   'launch/config/'
 ]
