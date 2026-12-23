@@ -5,6 +5,7 @@ import importlib.util
 import json
 import pathlib
 import plistlib
+import shutil
 import tempfile
 import unittest
 from unittest import mock
@@ -340,6 +341,55 @@ class EnvctlTests(unittest.TestCase):
             # Legacy extra skill and hidden .system must never be deleted automatically
             self.assertTrue((legacy / "SKILL.md").is_file())
             self.assertTrue((hidden / "meta.txt").is_file())
+
+    def test_skills_sync_replaces_symlinks_with_real_copies(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            agents_dir = root / ".agents" / "skills"
+            claude_dir = root / ".claude" / "skills"
+            agents_dir.mkdir(parents=True)
+            claude_dir.mkdir(parents=True)
+
+            # Seed one real synced skill in ~/.agents/skills and symlink it into ~/.claude/skills,
+            # plus a dangling symlink to simulate sandbox/missing-target breakage.
+            real_writing = agents_dir / "writing"
+            shutil.copytree(envctl.DEFAULT_SKILLS_DIR / "writing", real_writing)
+            (claude_dir / "writing").symlink_to(real_writing)
+            (claude_dir / "diagram-design").symlink_to(agents_dir / "nonexistent-diagram-design")
+
+            targets = {"claude": claude_dir, "agents": agents_dir}
+            before = envctl.inspect_skills(envctl.DEFAULT_SKILLS_DIR, targets=targets, home=root)
+            claude_before = {
+                s["name"]: s["status"]
+                for t in before["targets"]
+                if t["target"] == "claude"
+                for s in t["skills"]
+            }
+            self.assertEqual(claude_before["writing"], "symlink")
+            self.assertEqual(claude_before["diagram-design"], "symlink")
+
+            rc = envctl.run_skills_sync(
+                envctl.DEFAULT_SKILLS_DIR,
+                only_targets=["claude"],
+                only_skills=None,
+                dry_run=False,
+                assume_yes=True,
+                targets_override=targets,
+                home=root,
+            )
+            self.assertEqual(rc, 0)
+            after = envctl.inspect_skills(envctl.DEFAULT_SKILLS_DIR, targets=targets, home=root)
+            claude_after = {
+                s["name"]: s["status"]
+                for t in after["targets"]
+                if t["target"] == "claude"
+                for s in t["skills"]
+            }
+            self.assertTrue(all(v == "synced" for v in claude_after.values()))
+            self.assertFalse((claude_dir / "writing").is_symlink())
+            self.assertFalse((claude_dir / "diagram-design").is_symlink())
+            # Original symlink target directory must remain intact
+            self.assertTrue((real_writing / "SKILL.md").is_file())
 
     def test_gh_auth_observation_in_environment(self):
         host = {"os": "linux", "pkg_manager": "apt"}
