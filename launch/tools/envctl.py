@@ -1193,13 +1193,15 @@ def inspect_skills(
             installed_dirs = {
                 entry.name: entry
                 for entry in sorted(target_dir.iterdir())
-                if entry.is_dir() and not entry.name.startswith(".")
+                if not entry.name.startswith(".") and (entry.is_dir() or entry.is_symlink())
             }
         skills_state: list[dict[str, Any]] = []
         for skill_name in catalog:
             dest = installed_dirs.get(skill_name)
             if not dest:
                 state = "missing"
+            elif dest.is_symlink():
+                state = "symlink"
             elif dir_tree_digest(dest) == catalog_digests[skill_name]:
                 state = "synced"
             else:
@@ -1232,7 +1234,7 @@ def print_skills_status(report: dict[str, Any]) -> None:
         print(f"[{t['target']}] {t['path']}")
         for s in t["skills"]:
             st = s["status"]
-            ansi = "\033[32m" if st == "synced" else ("\033[33m" if st == "outdated" else "\033[31m")
+            ansi = "\033[32m" if st == "synced" else ("\033[33m" if st in ("outdated", "symlink") else "\033[31m")
             print(f"  - {s['name']:<22} {colorize(st.upper(), ansi)}")
         if t["extra"]:
             print(colorize(f"  ! 该端保留的额外/旧版 Skill（同步不会自动删除）: {', '.join(t['extra'])}", "\033[90m"))
@@ -1244,13 +1246,13 @@ def replace_skill_dir(src: Path, dest: Path) -> None:
         staged = Path(tmp) / "staged"
         backup = Path(tmp) / "backup"
         shutil.copytree(src, staged, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
-        had_old = dest.exists()
+        had_old = dest.exists() or dest.is_symlink()
         try:
             if had_old:
                 dest.rename(backup)
             staged.rename(dest)
         except Exception:
-            if had_old and backup.exists() and not dest.exists():
+            if had_old and (backup.exists() or backup.is_symlink()) and not (dest.exists() or dest.is_symlink()):
                 backup.rename(dest)
             raise
 
@@ -1307,7 +1309,7 @@ def run_skills_sync(
     for label, reason in skipped:
         print(f"  [跳过] {label:<30} {reason}")
     for target_name, dest, skill_name, st in plan:
-        action_word = "新增" if st == "missing" else "更新"
+        action_word = "新增" if st == "missing" else ("实体化" if st == "symlink" else "更新")
         print(colorize(f"  [{action_word}] {target_name}:{skill_name:<22} -> {dest}", "\033[36m"))
     for target_name, extras in extras_note:
         print(colorize(f"  [保留] {target_name} 额外/旧版 Skill（不自动删除）: {', '.join(extras)}", "\033[33m"))
