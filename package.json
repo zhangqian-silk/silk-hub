@@ -8,7 +8,8 @@
     "docs:build": "vitepress build .",
     "docs:preview": "vitepress preview .",
     "check:content": "node scripts/check-content.mjs",
-    "check": "npm run check:content && npm run docs:build"
+    "check:skills": "node scripts/check-skills.mjs",
+    "check": "npm run check:content && npm run check:skills && npm run docs:build"
   },
   "engines": {
     "node": ">=20"
